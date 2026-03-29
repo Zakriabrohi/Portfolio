@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakria | Backend Alchemist – Laravel Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0f1c;
+            color: #eef2ff;
+            overflow-x: hidden;
+        }
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.15), rgba(249, 115, 22, 0.08), #0b0f1c);
+            z-index: -2;
+        }
+        .glass-card {
+            background: rgba(15, 25, 40, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 1.75rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: #f97316;
+            box-shadow: 0 20px 30px -12px rgba(249,115,22,0.2);
+            transform: translateY(-4px);
+        }
+        .neon-btn {
+            background: linear-gradient(90deg, #f97316, #06b6d4);
+            box-shadow: 0 0 10px rgba(249,115,22,0.4);
+            transition: all 0.3s;
+        }
+        .neon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(249,115,22,0.7);
+        }
+        .skill-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f97316, #06b6d4);
+            width: 0%;
+            transition: width 1s ease-out;
+            border-radius: 10px;
+        }
+        .tilt-card { transition: transform 0.25s ease, box-shadow 0.25s; }
+        .tilt-card:hover { transform: translateY(-6px); }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f97316, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .cursor-dot, .cursor-ring {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .cursor-dot { width: 6px; height: 6px; background: #f97316; border-radius: 50%; display: block; }
+            .cursor-ring { width: 36px; height: 36px; border: 1.5px solid #f97316; border-radius: 50%; display: block; transition: 0.1s; }
+        }
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        section { padding: 80px 0; position: relative; z-index: 1; }
+        @media (max-width: 768px) { section { padding: 60px 0; } .section-title { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+<div class="gradient-bg"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav class="fixed top-0 w-full z-50 px-4 md:px-6 py-4 transition-all duration-300" id="navbar">
+    <div class="max-w-6xl mx-auto glass-card px-6 py-2 flex justify-between items-center">
+        <span class="text-2xl font-black tracking-tighter"><span class="text-orange-500">ABZ</span><span class="text-white">.</span></span>
+        <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest">
+            <a href="#home" class="hover:text-orange-400 transition">Home</a>
+            <a href="#about" class="hover:text-orange-400 transition">About</a>
+            <a href="#skills" class="hover:text-orange-400 transition">Skills</a>
+            <a href="#projects" class="hover:text-orange-400 transition">Projects</a>
+            <a href="#contact" class="hover:text-orange-400 transition">Contact</a>
+        </div>
+        <a href="zakria resume (1).pdf" class="neon-btn text-white px-5 py-2 rounded-xl text-xs font-bold">RESUME ↓</a>
+    </div>
+</nav>
+
+<section id="home" class="min-h-screen flex items-center">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+            <div class="inline-flex items-center gap-2 bg-orange-500/10 backdrop-blur-sm px-4 py-1.5 rounded-full border border-orange-500/30 mb-6">
+                <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span></span>
+                <span class="text-[10px] font-mono tracking-wider text-orange-300 uppercase">Available for freelance</span>
+            </div>
+            <h1 class="text-5xl md:text-8xl font-black leading-none mb-4">Zakria<br><span class="bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent">Brohi</span></h1>
+            <div class="h-14 mb-4"><div id="typewriter" class="text-xl md:text-2xl text-orange-300 font-mono"></div></div>
+            <p class="text-gray-300 text-lg leading-relaxed mb-8">Laravel & PHP architect. I build high‑performance backends, scalable APIs, and clean digital ecosystems.</p>
+            <div class="flex flex-wrap gap-4">
+                <div class="flex flex-wrap gap-4 mt-8">
+    <a href="#projects" class="neon-btn text-white px-8 py-4 rounded-2xl font-bold text-sm uppercase tracking-wider transition-all hover:scale-105">
+        <i class="fas fa-code mr-2"></i> View Work
+    </a>
+
+    <a href="zakria resume (1).pdf" download class="px-8 py-4 rounded-2xl font-bold text-sm uppercase tracking-wider flex items-center gap-2 border-2 border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-400 transition-all">
+        <i class="fas fa-file-download"></i> Download CV
+    </a>
+
+    <a href="https://wa.me/923100780207" target="_blank" class="glass-card px-8 py-4 rounded-2xl font-bold text-sm uppercase flex items-center gap-2 hover:border-green-500/50 hover:text-green-400 transition-all">
+        <i class="fab fa-whatsapp text-lg"></i> WhatsApp
+    </a>
+</div>
+            </div>
+        </div>
+        
+        <div class="relative flex justify-center" data-aos="zoom-in">
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-orange-500 via-cyan-500 to-orange-500 rounded-full opacity-60 group-hover:opacity-100 blur-md transition duration-500 animate-spin-slow"></div>
+                <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-500/30 group-hover:border-orange-500 transition-all duration-300 shadow-xl">
+                    <img src="zakria.jfif" alt="Zakria" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500 scale-100 group-hover:scale-110">
+                </div>
+                <div class="absolute -bottom-2 -right-2 bg-gradient-to-r from-orange-500 to-cyan-500 w-14 h-14 rounded-full flex items-center justify-center shadow-xl animate-bounce z-10">
+                    <i class="fas fa-terminal text-black text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes spin-slow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+        animation: spin-slow 8s linear infinite;
+    }
+</style>
+
+<section id="about" class="bg-black/30">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="section-title">// THE ARCHITECT</h2>
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    I am a results-driven <span class="text-orange-400 font-bold">Backend Developer</span> specializing in the PHP and Laravel ecosystem. 
+                    With intensive industry experience, I don't just write code—I architect scalable digital infrastructures.
+                </p>
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    My expertise spans building <span class="text-cyan-400 font-semibold">secure RESTful APIs</span>, optimizing complex <span class="text-cyan-400 font-semibold">MySQL databases</span>, and implementing advanced payment gateways. 
+                    I bridge the gap between complex backend logic and user experience using <span class="text-orange-400 font-semibold">AJAX and JSON</span>.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card p-4 rounded-2xl border-l-4 border-orange-500 text-center">
+                        <h4 class="text-2xl font-bold text-orange-400">15+</h4>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400">Deployed Projects</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl border-l-4 border-cyan-500 text-center">
+                        <h4 class="text-2xl font-bold text-cyan-400">Certified</h4>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400">NAVTTC & TTB Sindh</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4" data-aos="fade-left">
+                <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                    <div class="bg-orange-500/20 p-3 rounded-2xl text-orange-400">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">System Architecture</h4>
+                        <p class="text-sm text-gray-400">Developed UUID-based license registration systems and multi-tenant platforms.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                    <div class="bg-cyan-500/20 p-3 rounded-2xl text-cyan-400">
+                        <i class="fab fa-wordpress"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">CMS Integration</h4>
+                        <p class="text-sm text-gray-400">Creating custom PHP plugins and managing WordPress connectivity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="section-title">// TECH STACK</h2>
+        
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="glass-card p-8" data-aos="fade-right">
+                <h3 class="text-2xl font-bold mb-6"><i class="fab fa-laravel text-orange-400 mr-2"></i> Backend Architect</h3>
+                <div class="space-y-5">
+                    <div><div class="flex justify-between mb-1"><span>Laravel / PHP 8.x</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" data-width="95"></div></div></div>
+                    <div><div class="flex justify-between mb-1"><span>RESTful APIs & JSON</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+                    <div><div class="flex justify-between mb-1"><span>AJAX / Real-time Logic</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-6"><i class="fas fa-database text-cyan-400 mr-2"></i> Data & Ops</h3>
+                <div class="space-y-5">
+                    <div><div class="flex justify-between mb-1"><span>MySQL / Eloquent ORM</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+                    <div><div class="flex justify-between mb-1"><span>Live Server Hosting / CPanel / Virtualmin</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+                    <div><div class="flex justify-between mb-1"><span>Git & GitHub Workflow</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 md:grid-cols-7 gap-4 mt-10">
+            <div class="glass-card p-4 text-center group"><i class="fab fa-php text-2xl text-indigo-400"></i><p class="text-[10px] uppercase mt-2">PHP Core</p></div>
+            <div class="glass-card p-4 text-center"><i class="fab fa-laravel text-2xl text-orange-400"></i><p class="text-[10px] uppercase mt-2">Laravel</p></div>
+            <div class="glass-card p-4 text-center"><i class="fab fa-wordpress text-2xl text-blue-400"></i><p class="text-[10px] uppercase mt-2">WP</p></div>
+            <div class="glass-card p-4 text-center"><i class="fas fa-plug text-2xl text-purple-400"></i><p class="text-[10px] uppercase mt-2">Plugins</p></div>
+            <div class="glass-card p-4 text-center"><i class="fas fa-file-code text-2xl text-yellow-400"></i><p class="text-[10px] uppercase mt-2">AJAX</p></div>
+            <div class="glass-card p-4 text-center"><i class="fas fa-server text-2xl text-green-400"></i><p class="text-[10px] uppercase mt-2">Servers</p></div>
+            <div class="glass-card p-4 text-center"><i class="fas fa-cloud text-2xl text-cyan-400"></i><p class="text-[10px] uppercase mt-2">Hosting</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="bg-black/20">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="section-title">// FEATURED PROJECTS</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card overflow-hidden tilt-card cursor-pointer group" onclick="window.open('https://github.com/Zakriabrohi/E-Commerce-Project', '_blank')" data-aos="fade-up">
+                <div class="h-44 bg-slate-900 flex items-center justify-center"><i class="fab fa-laravel text-5xl text-white/20 group-hover:text-orange-400 transition"></i></div>
+                <div class="p-5"><h3 class="font-bold text-lg">E‑Commerce</h3><p class="text-gray-400 text-sm">Full cart, auth & payments</p><div class="mt-3 text-orange-400 text-xs"><i class="fab fa-github"></i> Repository →</div></div>
+            </div>
+            <div class="glass-card overflow-hidden tilt-card cursor-pointer group" onclick="window.open('https://github.com/Zakriabrohi/Finance-erp-', '_blank')" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-44 bg-slate-900 flex items-center justify-center"><i class="fas fa-file-invoice-dollar text-5xl text-white/20 group-hover:text-cyan-400 transition"></i></div>
+                <div class="p-5"><h3 class="font-bold text-lg">Finance ERP</h3><p class="text-gray-400 text-sm">Full A/R & A/P Dashboards</p><div class="mt-3 text-orange-400 text-xs"><i class="fab fa-github"></i> Repository →</div></div>
+            </div>
+            <div class="glass-card overflow-hidden tilt-card cursor-pointer group" onclick="window.open('https://github.com/Zakriabrohi/Salon-Management-System', '_blank')" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-44 bg-slate-900 flex items-center justify-center"><i class="fas fa-cut text-5xl text-white/20 group-hover:text-orange-400 transition"></i></div>
+                <div class="p-5"><h3 class="font-bold text-lg">Salon Management</h3><p class="text-gray-400 text-sm">Booking & Admin Logic</p><div class="mt-3 text-orange-400 text-xs"><i class="fab fa-github"></i> Repository →</div></div>
+            </div>
+        </div>
+                <div class="grid md:grid-cols-3 gap-6 mt-6">
+            <div class="glass-card overflow-hidden tilt-card cursor-pointer group" onclick="window.open('https://github.com/Zakriabrohi/Quiz-System', '_blank')" data-aos="fade-up" data-aos-delay="300">
+                <div class="h-44 bg-slate-900 flex items-center justify-center"><i class="fas fa-question-circle text-5xl text-white/20 group-hover:text-cyan-400 transition"></i></div>
+                <div class="p-5"><h3 class="font-bold text-lg">Quiz System</h3><p class="text-gray-400 text-sm">PHP + AJAX realtime</p><div class="mt-3 text-orange-400 text-xs"><i class="fab fa-github"></i> Repository →</div></div>
+            </div>
+                         <div class="glass-card overflow-hidden tilt-card cursor-pointer group" onclick="window.open('https://github.com/Zakriabrohi/data-entry-php-ajax', '_blank')" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-44 bg-slate-900 flex items-center justify-center"><i class="fas fa-database text-5xl text-white/20 group-hover:text-cyan-400 transition"></i></div>
+                <div class="p-5"><h3 class="font-bold text-lg">Data Entry System</h3><p class="text-gray-400 text-sm">PHP MVC + AJAX</p><div class="mt-3 text-orange-400 text-xs"><i class="fab fa-github"></i> Repository →</div></div>
+            </div>
+            <div class="glass-card overflow-hidden tilt-card cursor-pointer group" onclick="window.open('https://github.com/Zakriabrohi/Student-Record-Management-System', '_blank')" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-44 bg-slate-900 flex items-center justify-center"><i class="fas fa-users text-5xl text-white/20 group-hover:text-orange-400 transition"></i></div>
+                <div class="p-5"><h3 class="font-bold text-lg">Student Management</h3><p class="text-gray-400 text-sm">Laravel + MySQL</p><div class="mt-3 text-orange-400 text-xs"><i class="fab fa-github"></i> Repository →</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="glass-card p-12 text-center">
+            <h2 class="section-title">// LET'S CONNECT</h2>
+            <div class="grid md:grid-cols-3 gap-8 mt-8">
+                <a href="mailto:zakriabrohi11@gmail.com" class="flex flex-col items-center gap-3 group">
+                    <div class="w-14 h-14 glass-card flex items-center justify-center text-2xl group-hover:text-orange-400 transition"><i class="fas fa-envelope"></i></div>
+                    <div><p class="text-xs text-gray-400">Email</p><p class="text-sm font-semibold">zakriabrohi11@gmail.com</p></div>
+                </a>
+                <a href="https://wa.me/923100780207" class="flex flex-col items-center gap-3 group">
+                    <div class="w-14 h-14 glass-card flex items-center justify-center text-2xl group-hover:text-green-400 transition"><i class="fab fa-whatsapp"></i></div>
+                    <div><p class="text-xs text-gray-400">WhatsApp</p><p class="text-sm font-semibold">+92 310 0780207</p></div>
+                </a>
+                <a href="https://www.linkedin.com/in/abz-zakria-03100abz/" class="flex flex-col items-center gap-3 group">
+                    <div class="w-14 h-14 glass-card flex items-center justify-center text-2xl group-hover:text-blue-400 transition"><i class="fab fa-linkedin-in"></i></div>
+                    <div><p class="text-xs text-gray-400">LinkedIn</p><p class="text-sm font-semibold">abz-zakria</p></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-8 text-center border-t border-white/10 text-[10px] tracking-wider text-gray-500">© 2026 ZAKRIA • BUILT WITH LARAVEL SPIRIT</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    // Typewriter
+    const words = ["Laravel Artisan", "API Architect", "Backend Alchemist", "PHP Expert"];
+    let i = 0, j = 0, isDeleting = false;
+    const el = document.getElementById('typewriter');
+    function type() {
+        if (!el) return;
+        const current = words[i];
+        if (isDeleting) el.textContent = current.substring(0, j--);
+        else el.textContent = current.substring(0, j++);
+        if (!isDeleting && j === current.length) { isDeleting = true; setTimeout(type, 1500); return; }
+        else if (isDeleting && j === 0) { isDeleting = false; i = (i+1) % words.length; }
+        setTimeout(type, isDeleting ? 50 : 100);
+    }
+    type();
+
+    // Skill animation
+    const skillBars = document.querySelectorAll('.skill-fill');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                bar.style.width = bar.getAttribute('data-width') + '%';
+            }
+        });
+    }, { threshold: 0.5 });
+    skillBars.forEach(bar => observer.observe(bar));
+
+    // Particles
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+    function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+    for (let i = 0; i < 80; i++) {
+        particles.push({ x: Math.random()*width, y: Math.random()*height, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, r: Math.random()*2+1 });
+    }
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(249,115,22,0.3)';
+        particles.forEach(p => {
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Cursor
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    document.addEventListener('mousemove', (e) => {
+        dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+        ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+    });
+</script>
+</body>
+</html>
